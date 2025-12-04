@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Торт — Подробное описание</title>
+    <link rel="stylesheet" href="cake.css">
+</head>
+<body>
+<div class="wrap">
+
+    <a class="back" href="index.html">← Назад в каталог</a>
+</div>
+<script>
+
+    function toHTML(cake) {
+        return `
+        <div class="thumb">
+            <img src="images/${cake.id}.jpg" alt="${cake.name}" />
+        </div>
+        <h1>${cake.name}</h1>
+        <div class="price">${cake.price} NOK</div>
+        <p class="desc">${cake.description}</p>
+        <p>${cake.weight}кг</p>`
+    }
+
+    async function loadCake() {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+
+        if (!id) {
+            document.body.innerHTML = "<p>Ошибка: не указан ID торта.</p>";
+            return;}
+
+        try {
+            const response = await fetch(`http://localhost:5000/cakes/${id}`);
+            const cake = await response.json();
+            const wrap = document.querySelector(".wrap");
+            wrap.innerHTML = toHTML(cake);
+            } catch (err) {
+            document.body.innerHTML = `<p>Ошибка загрузки торта: ${err.message}</p>`;
+            console.error(err);
+        }
+    }
+
+    loadCake();
+
+</script>
+</body>
+</html>

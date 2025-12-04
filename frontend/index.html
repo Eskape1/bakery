@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Пекарня — Каталог тортов</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <div class="brand">
+            <div class="logo">BK</div>
+            <div>
+                <h1>Пекарня "Baker's Kitchen"</h1>
+                <p class="lead">Свежая выпечка, торты и уютная атмосфера — каждый день.</p>
+            </div>
+        </div>
+        <div class="controls">
+            <input class="search" placeholder="Поиск тортов..." aria-label="Поиск" />
+            <button class="btn ghost">Корзина</button>
+        </div>
+    </header>
+
+    <main>
+        <section aria-labelledby="catalog-title">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <h2 id="catalog-title" style="margin:0">Каталог тортов</h2>
+            </div>
+
+            <div class="grid" id="products">
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © <span id="year">2025</span> Baker's Kitchen — Все права защищены
+    </footer>
+</div>
+
+<script>
+    // простой фильтр поиска по названию
+    const input = document.querySelector('.search');
+    input.addEventListener('input', e => {
+        const q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('#products article').forEach(card => {
+            const title = card.querySelector('.title').textContent.toLowerCase();
+            const desc = card.querySelector('.desc').textContent.toLowerCase();
+            const match = q === '' || title.includes(q) || desc.includes(q);
+            card.style.display = match ? '' : 'none';
+        });
+    });
+</script>
+</body>
+</html>

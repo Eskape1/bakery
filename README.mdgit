@@ -1,0 +1,2 @@
+"# bakery"  initgit add README.mdgit commit -m "first commit"git branch -M maingit remote add origin https://github.com/Eskape1/bakery.gitgit push -u origin main
+"# bakery"  initgit add README.mdgit commit -m "first commit"git branch -M maingit remote add origin https://github.com/Eskape1/bakery.gitgit push -u origin main
